@@ -30,7 +30,7 @@ bin/
 .DS_Store
 
 ###хз попросили###
-.idea/
+../.idea/
 *.iml
 *.class
 *.jar
