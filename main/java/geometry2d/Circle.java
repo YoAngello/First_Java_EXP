@@ -1,8 +1,9 @@
-package edu.course.lab03.geometry2d;
+package geometry2d;
 
-import edu.course.lab03.exceptions.InvalidShapeParameterException;
+import geometry2d.Figure;
+import exceptions.InvalidShapeParameterException;
 
-public class Circle implements Figure{
+public class Circle implements Figure {
     private final double radius;
     private static final long serialVersionUID = 1L;
 
@@ -22,7 +23,7 @@ public class Circle implements Figure{
     }
 
     @Override
-    public double perimetr() {
+    public double perimeter() {
         return 2 * Math.PI * radius;
     }
 

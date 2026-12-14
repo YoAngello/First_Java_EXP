@@ -1,12 +1,12 @@
-package edu.course.lab03.app;
+package app;
 
-import edu.course.lab03.exceptions.InvalidFileFormatException;
-import edu.course.lab03.exceptions.InvalidShapeParameterException;
-import edu.course.lab03.geometry2d.Figure;
-import edu.course.lab03.geometry3d.Cylinder;
-import edu.course.lab03.storage.BinaryFigureStorage;
-import edu.course.lab03.storage.FigureStorage;
-import edu.course.lab03.storage.TextFigureStorage;
+import exceptions.InvalidFileFormatException;
+import exceptions.InvalidShapeParameterException;
+import geometry2d.Figure;
+import geometry3d.Cylinder;
+import storage.BinaryFigureStorage;
+import storage.FigureStorage;
+import storage.TextFigureStorage;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.InvalidPathException;
@@ -45,7 +45,7 @@ public class Main {
             for (Figure figure : figures) {
                 System.out.printf(
                         "%s | Площадь: %.2f | Периметр: %.2f%n",
-                        figure, figure.area(), figure.perimetr()
+                        figure, figure.area(), figure.perimeter()
                 );
             }
 

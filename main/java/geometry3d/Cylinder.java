@@ -1,7 +1,7 @@
-package edu.course.lab03.geometry3d;
+package geometry3d;
 
-import edu.course.lab03.exceptions.InvalidShapeParameterException;
-import edu.course.lab03.geometry2d.Figure;
+import exceptions.InvalidShapeParameterException;
+import geometry2d.Figure;
 import java.io.Serializable;
 
 public class Cylinder implements Serializable {

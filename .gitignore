@@ -36,3 +36,4 @@ bin/
 *.jar
 out/
 dist/
+target/

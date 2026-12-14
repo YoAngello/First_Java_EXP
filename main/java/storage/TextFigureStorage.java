@@ -1,10 +1,10 @@
-package edu.course.lab03.storage;
+package storage;
 
-import edu.course.lab03.exceptions.InvalidFileFormatException;
-import edu.course.lab03.exceptions.InvalidShapeParameterException;
-import edu.course.lab03.geometry2d.Circle;
-import edu.course.lab03.geometry2d.Figure;
-import edu.course.lab03.geometry2d.Rectangle;
+import exceptions.InvalidFileFormatException;
+import exceptions.InvalidShapeParameterException;
+import geometry2d.Circle;
+import geometry2d.Figure;
+import geometry2d.Rectangle;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -88,7 +88,7 @@ public class TextFigureStorage implements FigureStorage{
                 if (figure instanceof Circle c) {
                     writer.write("CIRCLE" + Delimiter + c.getRadius());
                 } else if (figure instanceof Rectangle r) {
-                    writer.write("RECTANGLE" + Delimiter + r.getLength() + Delimiter + r.getWight());
+                    writer.write("RECTANGLE" + Delimiter + r.getLength() + Delimiter + r.getWigth());
                 } else {
                     throw new IllegalArgumentException("Неподдерживаемый тип фигуры: " + figure.getClass().getName());
                 }

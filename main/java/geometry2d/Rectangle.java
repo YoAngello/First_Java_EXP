@@ -1,6 +1,6 @@
-package edu.course.lab03.geometry2d;
+package geometry2d;
 
-import edu.course.lab03.exceptions.InvalidShapeParameterException;
+import exceptions.InvalidShapeParameterException;
 
 public class Rectangle implements Figure{
     private final double  length;
@@ -27,7 +27,7 @@ public class Rectangle implements Figure{
         return length;
     }
 
-    public double getWight() {
+    public double getWigth() {
         return wight;
     }
 
@@ -37,7 +37,7 @@ public class Rectangle implements Figure{
     }
 
     @Override
-    public double perimetr() {
+    public double perimeter() {
         return 2 * wight + 2 * length;
     }
 

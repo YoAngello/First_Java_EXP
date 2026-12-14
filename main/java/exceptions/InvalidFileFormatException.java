@@ -1,4 +1,4 @@
-package edu.course.lab03.exceptions;
+package exceptions;
 
 public class InvalidFileFormatException extends RuntimeException {
     public InvalidFileFormatException(String message) {

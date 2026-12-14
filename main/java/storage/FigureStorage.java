@@ -1,7 +1,7 @@
-package edu.course.lab03.storage;
+package storage;
 
-import edu.course.lab03.exceptions.InvalidFileFormatException;
-import edu.course.lab03.geometry2d.Figure;
+import exceptions.InvalidFileFormatException;
+import geometry2d.Figure;
 
 import java.io.IOException;
 import java.nio.file.Path;
