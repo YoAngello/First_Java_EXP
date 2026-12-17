@@ -1,4 +1,6 @@
+import dip.EmailSender;
 import dip.NotificationService;
+import dip.SmsSender;
 import isp.OldPrinter;
 import isp.Printer;
 import lsp.Bird;
@@ -34,8 +36,11 @@ public class Main {
         printer.print("Отчёт за неделю");
 
         // ---------- D ----------
-        NotificationService service = new NotificationService();
-        service.send("Ваш заказ готов к выдаче!");
+        NotificationService emailNotification = new NotificationService(new EmailSender());
+        emailNotification.send("Привет по почте!");
+
+        NotificationService smsNotification = new NotificationService(new SmsSender());
+        smsNotification.send("Привет по SMS!");
     }
 
     public static void displayBird(Bird bird) {
