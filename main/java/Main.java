@@ -1,105 +1,83 @@
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
-
+import Classes.Invoker;
+import Classes.MyClass;
+//CHORTICINA RABOTE
+import java.io.File;
 import java.io.IOException;
-import java.io.Reader;
-import java.lang.reflect.Type;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-
-import static java.util.Locale.filter;
-
+import java.util.stream.Stream;
 
 public class Main {
-    public static void main(String[] args) throws IOException {
-        List<Visitor> visitors = getVisitorList();
-        List<Book> books;
-
-        int countVisitors = visitors.size();
-        books = getBooks(visitors);
-        //1
-        System.out.println(countVisitors);
-        //2
-        System.out.println(books);
-        //3
-        System.out.println(sortedByYear(books));
-        //4
-        System.out.println(LoversJaneAustern(visitors,books));
-        //5
-        System.out.println(MaxCountFavoredBooks(visitors));
-        //6
-        CAMCA(visitors);
+    public static void main(String[] args) {
+        UdachiPriZapuske();
     }
-
-    private static List<Visitor> getVisitorList() throws IOException {
-        Gson gson = new Gson();
-        Type listType = new TypeToken<List<Visitor>>() {
-        }.getType();
-
-        List<Visitor> visitors;
-        List<Book> books;
-        try (Reader reader = Files.newBufferedReader(Path.of("src/main/resources/books.json"), StandardCharsets.UTF_8)) {
-            visitors = gson.fromJson(reader, listType);
-
-        }
-        int countVisitors = visitors.size();
-        return visitors;
+    //№1
+    private static void UdachiPriZapuske() {
+        MyClass myClass = new MyClass();
+        Invoker invoker = new Invoker();
+        invoker.invokeAnnotatedMethods(myClass);
     }
+    //№2
+    private static void RabotaWithFailami() throws IOException {
+        String surname = "Sotnicenko";
+        String name = "Platon";
+        Path rootDir = Path.of(surname);
+        Path nameFile = rootDir.resolve(name);
+        Path dir1 = rootDir.resolve("dir1");
+        Path dir2 = dir1.resolve("dir2");
+        Path dir3 = dir2.resolve("dir3");
 
-    private static List<Book> getBooks(List<Visitor> visitors) {
-        //Тут Можно Было Генерить методы в мейне......................................................................................................................................................................................................................................................
-        List<Book> books;
-        books = visitors.stream().flatMap(visitor -> visitor.getFavoriteBooks().stream())
-                .distinct().toList();
-        //System.out.println(books);
-        return books;
-    }
+        try {
+            Files.createDirectories(rootDir);
 
-    public static void CAMCA(List<Visitor> visitors){
-        double averageBooks = visitors.stream()
-                .mapToInt(visitor -> visitor.getFavoriteBooks().size())
-                .average()
-                .orElse(0.0);
+            if (Files.notExists(nameFile)){
+               Files.createFile(nameFile);
+            }
 
-        Map<String, List<Visitor>> groupedVisitors = visitors.stream()
-                .filter(Visitor::isSubscribed)
-                .collect(Collectors.groupingBy(visitor -> {
-                    int count = visitor.getFavoriteBooks().size();
-                    if (count > averageBooks) {
-                        return "you are a bookworm";
-                    } else if (count < averageBooks) {
-                        return "read more";
-                    } else {
-                        return "fine";
+            Files.createDirectories(dir3);
+            Files.copy(nameFile, dir3.resolve(name), StandardCopyOption.REPLACE_EXISTING);
+
+            Path file1 = dir1.resolve("file1");
+            if (Files.notExists(file1)) {
+                Files.createFile(file1);
+            }
+
+            Path file2 = dir2.resolve("file2");
+            if (Files.notExists(file2)) {
+                Files.createFile(file2);
+            }
+
+            System.out.println("Содержимое директории " + surname + ":");
+            try (Stream<Path> walkStream = Files.walk(rootDir)) {
+                walkStream.forEach(path -> {
+                    String fileName = path.getFileName().toString();
+                    if (Files.isDirectory(path)) {
+                        System.out.println("D: " + fileName);
+                    } else if (Files.isRegularFile(path)) {
+                        System.out.println("F: " + fileName);
                     }
-                }));
+                });
+            }
 
-        List<SmsMessage> smsMessages = groupedVisitors.entrySet().stream()
-                .flatMap(entry -> entry.getValue().stream()
-                        .map(visitor -> new SmsMessage(visitor.getPhone(), entry.getKey())))
-                .toList();
+            try (Stream<Path> deleteStream = Files.walk(dir1)) {
+                deleteStream
+                        .sorted(Comparator.reverseOrder())
+                        .forEach(path -> {
+                            try {
+                                Files.delete(path);
+                            } catch (IOException e) {
+                                System.err.println("Не удалось удалить " + path + ": " + e.getMessage());
+                            }
+                        });
+            }
+            System.out.println("\nДиректория dir1 успешно удалена.");
 
-        smsMessages.forEach(System.out::println);
-    }
-    public static int MaxCountFavoredBooks(List<Visitor> visitors){
-        return visitors.stream().mapToInt(visitor -> visitor.getFavoriteBooks().size()).max().orElse(0);
-    }
-    public static List<Visitor> LoversJaneAustern(List<Visitor> visitors, List<Book> books){
-        return visitors.stream()
-                .filter(visitor -> visitor
-                        .getFavoriteBooks()
-                        .stream()
-                        .anyMatch(book -> "Jane Austen".equals(book.getAuthor())))
-                .toList();
-    }
-    public static List<Book> sortedByYear(List<Book> books){
-        return books.stream().sorted(Comparator.comparing(Book::getPublishingYear))
-                .toList();
-    }
+        } catch (IOException e) {
+            System.err.println("Ошибка при работе с файловой системой: " + e.getMessage());
+        }
 
+    }
 }
