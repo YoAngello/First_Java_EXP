@@ -1,6 +1,6 @@
 import dip.NotificationService;
-import isp.Machine;
 import isp.OldPrinter;
+import isp.Printer;
 import lsp.Bird;
 import lsp.Penguin;
 import lsp.Sparrow;
@@ -30,7 +30,7 @@ public class Main {
         displayBird(new Penguin());     // Здесь будет исключение(пока хз)
 
         // ---------- I ----------
-        Machine printer = new OldPrinter();
+        Printer printer = new OldPrinter();
         printer.print("Отчёт за неделю");
 
         // ---------- D ----------
@@ -40,6 +40,7 @@ public class Main {
 
     public static void displayBird(Bird bird) {
         bird.eat();
-        bird.fly();
+        //bird.fly();
+        //не все берды летают а не называть их птицами нельзя
     }
 }
