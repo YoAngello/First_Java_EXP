@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox fx:id="root" prefHeight="312.0" prefWidth="322.0" spacing="10.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="calculator.CalculatorController">
+    <padding>
+        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+    </padding>
+
+    <!-- Дисплей: editable="false", чтобы нельзя было впечатать буквы напрямую -->
+    <TextField fx:id="display" alignment="CENTER_RIGHT" editable="false" prefHeight="51.0" prefWidth="322.0" scaleX="0.9" text="0" translateX="5.0">
+        <font>
+            <Font size="24.0" />
+        </font>
+    </TextField>
+
+    <!-- Сетка кнопок, которая растягивается на всё оставшееся место -->
+    <GridPane alignment="CENTER" hgap="8.0" opacity="0.65" vgap="8.0" VBox.vgrow="ALWAYS">
+        <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints percentHeight="20.0" vgrow="ALWAYS" />
+            <RowConstraints percentHeight="20.0" vgrow="ALWAYS" />
+            <RowConstraints percentHeight="20.0" vgrow="ALWAYS" />
+            <RowConstraints percentHeight="20.0" vgrow="ALWAYS" />
+            <RowConstraints percentHeight="20.0" vgrow="ALWAYS" />
+        </rowConstraints>
+
+        <!-- Ряд 0: Очистка, смена знака, удаление символа, деление -->
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onClearClick" prefHeight="25.0" prefWidth="52.0" text="C" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onNegateClick" text="+/-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onBackspaceClick" text="⌫" GridPane.columnIndex="2" GridPane.rowIndex="0">
+         <cursor>
+            <Cursor fx:constant="CROSSHAIR" />
+         </cursor></Button>
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onOperatorClick" text="/" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+        <!-- Ряд 1: 7 8 9 * -->
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onDigitClick" text="7" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onDigitClick" text="8" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onDigitClick" text="9" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onOperatorClick" text="*" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+        <!-- Ряд 2: 4 5 6 - -->
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onDigitClick" text="4" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onDigitClick" text="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
+         <cursor>
+            <Cursor fx:constant="CLOSED_HAND" />
+         </cursor></Button>
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onDigitClick" text="6" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onOperatorClick" text="-" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+        <!-- Ряд 3: 1 2 3 + -->
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onDigitClick" text="1" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onDigitClick" text="2" GridPane.columnIndex="1" GridPane.rowIndex="3">
+         <cursor>
+            <Cursor fx:constant="CLOSED_HAND" />
+         </cursor></Button>
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onDigitClick" text="3" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onOperatorClick" text="+" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+        <!-- Ряд 4: 0 (на 2 столбца), точка, равно -->
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onDigitClick" text="0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4" />
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onDotClick" text="." GridPane.columnIndex="2" GridPane.rowIndex="4" />
+        <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onEqualsClick" text="=" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+      <cursor>
+         <Cursor fx:constant="WAIT" />
+      </cursor>
+      <effect>
+         <Glow />
+      </effect>
+    </GridPane>
+</VBox>
