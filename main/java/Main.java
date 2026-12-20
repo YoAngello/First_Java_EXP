@@ -1,13 +1,10 @@
-import Potoci.Potoc1;
-import Potoci.Potoc2;
-// Я щас буду чисто на русском писать йоу
+//Щас делаю сочнявый чифирчик из каркаде
+//если не скину след лабу = я умер счастивым(под наутилиус помпилиус)
+//хочу чтобы сделали прям отвратительную тему для подобных IDE чтобы код через боль писался
+//ярко белые темы не счет
 public class Main {
     public static void main(String[] args) {
-        Thread thread1 = new Potoc1();
-        Thread thread2 = new Thread(new Potoc2());
 
-        thread1.start();
-        thread2.start();
     }
 }
 
